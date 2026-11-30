@@ -6,6 +6,7 @@ redownloaded, reinstall everything that can.**
 ## Install
 
 ```sh
+brew trust --formula haiggoh/tap/mac-claude-migration   # once: Homebrew 7+ refuses untrusted taps
 brew install haiggoh/tap/mac-claude-migration
 # puts mac-claude-migration (front-door menu), mac-claude-backup and
 # mac-claude-restore on your PATH; the tap's hourly auto-bump keeps the
