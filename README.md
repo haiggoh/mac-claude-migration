@@ -9,8 +9,9 @@ redownloaded, reinstall everything that can.**
 brew install haiggoh/tap/mac-claude-migration
 # puts mac-claude-migration (front-door menu), mac-claude-backup and
 # mac-claude-restore on your PATH; the tap's hourly auto-bump keeps the
-# formula on the newest release, so `brew upgrade mac-claude-migration`
-# is all the updating you do
+# formula on the newest release, so `brew update && brew upgrade
+# mac-claude-migration` is all the updating you do (`brew upgrade` alone
+# only refreshes the tap when the last update is over 24 h old)
 ```
 
 `mac-claude-migration` with no arguments opens a small menu (1 backup,
