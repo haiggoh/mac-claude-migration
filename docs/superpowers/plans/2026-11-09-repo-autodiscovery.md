@@ -124,14 +124,14 @@ Tests: `tests/test_e2e.sh` + quoted receipt in the handoff §7.
 ### Task 1: Discovery engine (`_discover_repos` + `_repo_remote`)
 
 **Files:**
-- Modify: `backup.sh` (add functions after `_candidate_destinations`; introduce `CAPTURED_WHOLESALE` var; convert the `.claude-flow`/`.joyia`/`.ssh` `copy_rel` call sites to iterate it — same step, same log order)
+- Modify: `backup.sh` (add functions after `_candidate_destinations`; introduce `CAPTURED_WHOLESALE` var; convert the `.claude-flow`/`.<gateway>`/`.ssh` `copy_rel` call sites to iterate it — same step, same log order)
 - Create: `tests/test_discovery.sh`
 - Modify: `tests/run-all.sh` (append the suite)
 
 **Interfaces (produces):**
 - `_discover_repos` — prints `$HOME`-relative repo roots, one per line, find order, nested-suppressed, prunes applied, depth ≤ 4.
 - `_repo_remote <abs-dir>` — prints origin URL, else first remote URL, else empty (rc 0).
-- `CAPTURED_WHOLESALE=".claude .claude-flow .joyia .ssh"` — single source for prune + copy steps.
+- `CAPTURED_WHOLESALE=".claude .claude-flow .<gateway> .ssh"` — single source for prune + copy steps.
 
 **Test fixture helper** (in the test file): `mkrepo <path> [remote-url]` = `git init -q`, one `--allow-empty` commit with `-c user.email=t@t -c user.name=t`, optional `git remote add origin <url>`; worktrees via `git worktree add`.
 

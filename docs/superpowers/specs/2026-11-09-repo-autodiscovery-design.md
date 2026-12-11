@@ -117,7 +117,7 @@ replaces the block at `backup.sh:255-266`.
    - the default output dir `~/claude-migration`
    - **every path the archive already captures wholesale**: `.claude` (which
      holds the plugin cache and the local-only `~/.claude/plans` git repo, both
-     already covered by step 1/6), `.claude-flow`, `.joyia` and `.ssh`. Derive
+     already covered by step 1/6), `.claude-flow`, `.<gateway>` and `.ssh`. Derive
      this list from the same source as the copy steps, so it cannot drift from
      them.
 4. **Classify** each found root: has a remote (`origin`, else the first remote),

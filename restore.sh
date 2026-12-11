@@ -12,7 +12,7 @@
 #   4. Recreate virtualenvs / node_modules for the recorded repos (uv sync, npm install)
 #   5. pipx tools (every package recorded in pipx-list.txt)
 #   6. Claude Code binary + plugins (fresh install; plugins re-fetch from manifest)
-#   7. Print remaining manual steps (joyia, re-auth)
+#   7. Print remaining manual steps (gateway CLI, re-auth)
 #
 # Usage: bash restore.sh /path/to/claude-migration-<stamp>.tar.gz
 #
@@ -107,8 +107,8 @@ while IFS= read -r -d '' f; do
   fi
 done < <(find "$STAGE/home" -type f -print0)
 # Merge state in (-a preserves the video-use symlink; won't delete new-machine files).
-# NOTE: .joyia/ is excluded on purpose — keep the freshly-configured joyia setup
-#       (API key etc.) on THIS machine; the archived joyia state is stale.
+# NOTE: .<gateway>/ is excluded on purpose — keep the freshly-configured gateway setup
+#       (API key etc.) on THIS machine; the archived gateway state is stale.
 rsync -a --no-specials --no-devices --exclude='.joyia/' "$STAGE/home/" "$HOME/"
 ok "State restored. (Overwritten originals saved in $BKP)"
 warn "Skipped ~/.joyia/ — your existing joyia config was left untouched."
