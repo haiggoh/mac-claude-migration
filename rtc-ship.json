@@ -9,5 +9,7 @@
   "assets": "",
   "refresh_plugin": "",
   "test_cmd": "/bin/bash tests/run-all.sh",
+  "shell_floor": "3.2",
+  "shell_floor_test_cmd": "sh tests/test_doors.sh",
   "require_default_branch_checkout": true
 }

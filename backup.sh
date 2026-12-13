@@ -961,7 +961,8 @@ else
   # Does the list file carry any DECIDED line (?-parked lines are not decisions)?
   _list_decided=0
   if [ -f "$LISTFILE" ]; then
-    if _read_repo_list "$LISTFILE" | grep -Eq $'^(record|exclude|copy)\t'; then _list_decided=1; fi
+    # non-pipe input (SC2337): grep -Eq in a pipe races with the writer under pipefail
+    if grep -Eq $'^(record|exclude|copy)\t' < <(_read_repo_list "$LISTFILE"); then _list_decided=1; fi
   fi
   _remembered_line="using remembered choices — reset with 'backup.sh --reset-choices' or the startup menu"
   # Startup menu: terminal, not a dry run, and remembered choices exist.

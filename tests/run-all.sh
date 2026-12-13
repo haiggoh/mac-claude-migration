@@ -21,5 +21,6 @@ echo; echo "== e2e (five-part fake HOME, backup + restore) =="; "$HERE/test_e2e.
 echo; echo "== e2e run-2 pty flake regression ==";               "$HERE/test_e2e_run2_pty.sh" || RC=1
 echo; echo "== hotfix 0.3.1 (progress, build output, interrupt, menus, lint) =="; "$HERE/test_hotfix_031.sh" || RC=1
 echo; echo "== entrypoint wrapper (mac-claude-migration.sh) ==";  "$HERE/test_entrypoint.sh" || RC=1
+echo; echo "== doors (base-floor probe: WORKS/REASON, never skip) ==";  "$HERE/test_doors.sh" || RC=1
 echo; [ $RC -eq 0 ] && echo "ALL SUITES PASSED" || echo "SOME SUITES FAILED"
 exit $RC

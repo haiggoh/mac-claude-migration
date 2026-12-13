@@ -82,10 +82,13 @@ fi
 log "1/7  Homebrew toolchain"
 ########################################################################
 if ! command -v brew >/dev/null 2>&1; then
-  warn "Homebrew not installed. Install it first:"
+  # the ONE failure reason goes to STDERR: a scripted/piped run that captures only
+  # stderr must still see why the restore cannot proceed (the file's other fatal
+  # errors — archive not found, malformed archive — already do this)
+  warn "restore: the Homebrew toolchain leg needs brew: install it first:" >&2
   # shellcheck disable=SC2016  # printed verbatim for the user to paste — it must NOT expand here
-  echo '    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"'
-  echo "  then re-run this script."
+  echo '    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"' >&2
+  echo "  then re-run this script." >&2
   exit 1
 fi
 if [ -f "$STAGE/Brewfile" ]; then

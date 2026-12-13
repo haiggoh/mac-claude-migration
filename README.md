@@ -140,12 +140,26 @@ The source user/home are stored in the archive's `meta.env`, and `restore.sh`
 rewrites absolute-path symlinks that pointed into the source home to the new
 `$HOME` — so the username may differ between the machines.
 
-## Requirements & assumptions
+## Requirements and floor
 
-`bash` (3.2-compatible — the `/bin/bash` macOS ships), `rsync`, `git`, `tar`.
+| feature | needs | on the floor (macOS, no CLT, bash 3.2, no Homebrew) | root-free route |
+|---|---|---|---|
+| `mac-claude-migration.sh` (front door, menu + pass-through) | bash ≥ 3.2 | WORKS (`sh tests/test_doors.sh` probes it) | — |
+| `backup.sh` (archive build, `--dry-run`, `--list-destinations`) | bash ≥ 3.2, rsync, git, tar (all base macOS) | WORKS | — |
+| `backup.sh` Homebrew recording (step 5) | `brew` if present | skipped silently when absent (public toolchain — recording it is optional) | Homebrew install script |
+| `restore.sh` (archive restore) | bash ≥ 3.2, rsync, git, tar; `brew` for the toolchain leg | gate prints ONE reason naming Homebrew + its install command, exit 1, before touching `$HOME` | Homebrew install script (printed verbatim) |
+| `restore.sh` venv/node/pipx legs | `uv` / `npm` / `pipx` if present | guarded with `command -v`; absent → warn + route, never crash | brew / pipx (recorded in the archive) |
+
+No door needs Python, Node, or any Homebrew-only tool; the only `brew`/`uv`/`npm`
+uses are guarded optional legs that name their install route when missing.
+
+Full compatibility at the floor: **yes** — every door probes WORKS or REASON at
+the base floor (`sh tests/test_doors.sh`, floor declared in `rtc-ship.json`).
+
 The scripts use `$HOME` throughout and carry no machine-specific paths; the
-username may differ between source and target Macs (see above). Restore needs
-Homebrew (`brew bundle` leg); without it the script says so and continues.
+username may differ between source and target Macs (see above). The vendored
+`lib/door/` kit (`door-kit.json`, sha256-pinned) is the floor contract's anchor;
+run-to-completion's ship gate checks it against its source.
 
 ## License
 

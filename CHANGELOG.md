@@ -6,6 +6,33 @@ All notable changes to this project are documented here. The format follows
 is the single source; this file's top entry must agree (pinned by
 `tests/test_portability.sh`).
 
+## [0.3.2] — 2026-12-13 — floors declared: every door works or reasons at the base floor
+
+- **Dependency floor declared.** `rtc-ship.json` now declares `shell_floor: "3.2"`
+  (no Python door exists) with `sh tests/test_doors.sh` as its floor gate; the
+  run-to-completion door kit is vendored at `lib/door/` (sha256-pinned
+  `door-kit.json`, checked by the ship gate against its source).
+- **Door tests (new).** `tests/test_doors.sh` probes every door — the front door,
+  `backup.sh` (`--help` / `--dry-run` / `--list-destinations`), `restore.sh`
+  (`--help`, plus the real no-brew gate via a fake archive) — at the base floor
+  (fresh temp `$HOME`, curated PATH, `/bin/bash` 3.2, no CLT) through
+  `floor-sandbox.sh --probe`, and asserts WORKS/REASON. Never a skip: a missing
+  probe tool is a FAIL. Wired into `tests/run-all.sh`.
+- **Fixed: restore's no-Homebrew failure was invisible to scripted runs.** The
+  brew gate printed its reason (dependency + install route) entirely on **stdout**;
+  a piped run capturing stderr saw nothing before the exit 1. The reason now goes
+  to stderr like the script's other fatal errors (`archive not found`,
+  `malformed archive`), phrased in the door-kit reason format
+  (`… needs brew: install it first:` + the canonical Homebrew install command).
+- **Fixed: shellcheck SC2337 in `backup.sh`.** `grep -Eq` in a pipe races with its
+  writer under `pipefail` (flagged by shellcheck 0.12.0; the repo's lint gate
+  requires zero findings) — the list-file read now feeds grep via process
+  substitution instead.
+- **README** gains the `## Requirements and floor` table (feature | needs | on the
+  floor | root-free route) and the one-line verdict: full compatibility at the
+  floor — yes. The Homebrew tap needs no manual change: its hourly
+  `bump-formulas` workflow repoints the formula at each new tag.
+
 ## [0.3.1] — 2026-11-24
 
 ### Fixed — a big backup looked wedged, and an interrupt leaked secrets to $TMPDIR
